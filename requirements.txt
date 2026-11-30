@@ -1,0 +1,2 @@
+# CalifiApp solo usa la biblioteca estándar de Python (json, csv, os, sys, unittest).
+# No hay librerías externas que instalar.
