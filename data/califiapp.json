@@ -1,0 +1,16 @@
+{
+  "alumnos": [
+    "Osvaldo",
+    "Ian"
+  ],
+  "calificaciones": {},
+  "matriculas": {},
+  "grupos": {
+    "Osvaldo": "3AM",
+    "Ian": "3AM"
+  },
+  "especialidades": {
+    "Osvaldo": "Programacion",
+    "Ian": "Programacion"
+  }
+}

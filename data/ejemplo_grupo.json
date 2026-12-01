@@ -1,0 +1,84 @@
+{
+  "alumnos": [
+    "Ana López",
+    "Beto Díaz",
+    "Carla Ruiz",
+    "Daniel Ortiz",
+    "Elena Martínez",
+    "Fernando Gómez",
+    "Gabriela Núñez",
+    "Íñigo Muñoz"
+  ],
+  "calificaciones": {
+    "Ana López": [
+      9.0,
+      8.5,
+      10.0
+    ],
+    "Beto Díaz": [
+      3.0,
+      5.0,
+      4.0
+    ],
+    "Carla Ruiz": [
+      9.0,
+      10.0,
+      9.5
+    ],
+    "Daniel Ortiz": [
+      6.0,
+      6.0,
+      6.5
+    ],
+    "Elena Martínez": [
+      7.0,
+      8.0,
+      7.5
+    ],
+    "Fernando Gómez": [
+      5.0,
+      6.0,
+      5.5
+    ],
+    "Gabriela Núñez": [
+      8.0,
+      9.0,
+      8.0
+    ],
+    "Íñigo Muñoz": [
+      6.0,
+      4.0,
+      5.0
+    ]
+  },
+  "matriculas": {
+    "Ana López": "EJ-001",
+    "Beto Díaz": "EJ-002",
+    "Carla Ruiz": "EJ-003",
+    "Daniel Ortiz": "EJ-004",
+    "Elena Martínez": "EJ-005",
+    "Fernando Gómez": "EJ-006",
+    "Gabriela Núñez": "EJ-007",
+    "Íñigo Muñoz": "EJ-008"
+  },
+  "grupos": {
+    "Ana López": "3AM",
+    "Beto Díaz": "3AM",
+    "Carla Ruiz": "3AM",
+    "Daniel Ortiz": "3AM",
+    "Elena Martínez": "3BM",
+    "Fernando Gómez": "3BM",
+    "Gabriela Núñez": "3BM",
+    "Íñigo Muñoz": "3BM"
+  },
+  "especialidades": {
+    "Ana López": "Programación",
+    "Beto Díaz": "Programación",
+    "Carla Ruiz": "Programación",
+    "Daniel Ortiz": "Programación",
+    "Elena Martínez": "Contabilidad",
+    "Fernando Gómez": "Contabilidad",
+    "Gabriela Núñez": "Contabilidad",
+    "Íñigo Muñoz": "Contabilidad"
+  }
+}
