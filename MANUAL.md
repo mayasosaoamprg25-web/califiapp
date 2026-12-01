@@ -16,7 +16,7 @@ Escribe el número de la opción y presiona Enter. Al terminar, presiona Enter p
 
 | Opción | Qué hace | Cómo se usa |
 |--------|----------|-------------|
-| 1. Registrar alumnos | Da de alta a tus alumnos (máximo 30, sin repetir nombres). | Escribe un nombre y Enter. Para terminar, deja el nombre vacío. |
+| 1. Registrar alumnos | Da de alta a tus alumnos (máximo 30, sin repetir nombres). | Escribe un nombre y Enter; después te pide la matrícula (Enter para omitirla). Para terminar, deja el nombre vacío. |
 | 2. Capturar calificaciones | Pide los 3 parciales solo de los que aún no tienen. | Escribe cada calificación de 0 a 10 (puedes usar 8.5). |
 | 3. Calcular promedio y estatus | Muestra el promedio de cada alumno y si está APROBADO (6 o más) o REPROBADO. | Solo elige la opción. |
 | 4. Mostrar reporte del grupo | Muestra una tabla con todos los alumnos, el promedio grupal y el total. | Solo elige la opción. |
@@ -26,6 +26,8 @@ Escribe el número de la opción y presiona Enter. Al terminar, presiona Enter p
 | 8. Exportar reporte a Excel | Crea el archivo `reporte_grupo.csv` con todos los alumnos, del promedio más bajo al más alto. | Elige la opción y abre `data/reporte_grupo.csv` con doble clic: se abre en Excel. |
 | 9. Estadísticas del grupo | Muestra cuántos aprueban y reprueban, el porcentaje de aprobación, el promedio grupal y quién tiene el promedio más alto y más bajo. | Solo elige la opción. |
 | 10. Corregir una calificación | Cambia un solo parcial que capturaste mal, sin capturar todo otra vez. | Escribe el nombre del alumno, el número de parcial (1, 2 o 3) y la nueva calificación (0 a 10). |
+| 11. Buscar alumno por matrícula | Muestra al alumno con esa matrícula: su nombre, parciales y promedio. | Escribe la matrícula (no importan mayúsculas ni minúsculas). |
+| 12. Asignar matrícula a alumno | Guarda o cambia la matrícula de un alumno ya registrado (no se puede repetir). | Escribe el nombre del alumno y su matrícula. |
 | 0. Salir | Cierra CalifiApp. | Tus datos ya quedaron guardados. |
 
 ## 3. ¿Dónde quedan mis datos?
@@ -44,4 +46,4 @@ Escribe el número de la opción y presiona Enter. Al terminar, presiona Enter p
 | `python` no se reconoce como un comando | Escribe `py src/main.py` en lugar de `python src/main.py`. Si tampoco funciona, Python no está instalado. |
 | Primero captura calificaciones (opción 2). | Aún no hay calificaciones: usa la opción 2 antes de las opciones 3, 4, 7, 8, 9 o 10. |
 | No se corrigió: el parcial va de 1 a 3 y la calificación de 0 a 10. | Revisa que escribiste 1, 2 o 3 como parcial y un número entre 0 y 10. |
-| Opción no válida. Escribe un número del 0 al 10. | Escribe solo el número de una opción del menú. |
+| Opción no válida. Escribe un número del 0 al 12. | Escribe solo el número de una opción del menú. |

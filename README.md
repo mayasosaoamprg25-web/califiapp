@@ -28,6 +28,7 @@ CBTIS No. 200 · Programación · 3AM PGR · Docente: Mtro. Omar Torres Sánchez
 | HU-09 | Exportar el reporte a un CSV que abre en Excel (de menor a mayor promedio) | Terminada (Sprint 3) |
 | HU-10 | Estadísticas del grupo: aprobados, porcentaje, promedio grupal, más alto y más bajo | Terminada (Sprint 3) |
 | HU-11 | Corregir una calificación sin capturar todo otra vez | Terminada (Sprint 3, historia de reserva) |
+| HU-12 | Buscar a un alumno por matrícula (opciones 11 y 12; la matrícula es opcional) | Terminada |
 
 ## Sprints y velocidad
 
@@ -106,13 +107,15 @@ Opción 8: crea `data/reporte_grupo.csv` (se abre con doble clic en Excel, del p
 
 Opción 10: corrige un solo parcial de un alumno (por ejemplo, el parcial 3 de Ana López con 8) y guarda el cambio.
 
+Opción 11: escribes una matrícula (sin importar mayúsculas) y CalifiApp muestra al alumno con sus parciales y promedio. Opción 12: asigna o cambia la matrícula de un alumno ya registrado. Las matrículas se guardan en `data/califiapp.json` y no se pueden repetir.
+
 ## Cómo correr las pruebas
 
 ```
 python -m unittest discover -s tests -v
 ```
 
-Debe decir **Ran 38 tests** y **OK**.
+Debe decir **Ran 46 tests** y **OK**.
 
 ## Estructura del proyecto
 
@@ -131,8 +134,8 @@ califiapp/
 │   ├── calificaciones.py   (lógica de las HU)
 │   └── almacen.py          (el ÚNICO que toca el disco: JSON y CSV)
 └── tests/
-    ├── test_calificaciones.py  (31 pruebas)
-    └── test_almacen.py         (7 pruebas)
+    ├── test_calificaciones.py  (37 pruebas)
+    └── test_almacen.py         (9 pruebas)
 ```
 
 ## Definición de Terminado (DoD)

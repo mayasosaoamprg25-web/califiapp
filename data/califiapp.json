@@ -1,4 +1,21 @@
 {
-  "alumnos": [],
-  "calificaciones": {}
+  "alumnos": [
+    "Osvaldo Maya Sosa",
+    "Santiago Quintar Garcia"
+  ],
+  "calificaciones": {
+    "Osvaldo Maya Sosa": [
+      10.0,
+      10.0,
+      10.0
+    ],
+    "Santiago Quintar Garcia": [
+      8.0,
+      9.0,
+      5.0
+    ]
+  },
+  "matriculas": {
+    "Santiago Quintar Garcia": "25313052000351"
+  }
 }

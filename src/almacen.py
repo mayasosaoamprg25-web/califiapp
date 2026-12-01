@@ -16,8 +16,12 @@ def datos_vacios():
     return {"alumnos": [], "calificaciones": {}}
 
 
-def guardar_datos(ruta, alumnos, calificaciones):
-    datos = {"alumnos": alumnos, "calificaciones": calificaciones}
+def guardar_datos(ruta, alumnos, calificaciones, matriculas=None):
+    # HU-12: las matrículas son opcionales para no romper archivos anteriores
+    if matriculas is None:
+        matriculas = {}
+    datos = {"alumnos": alumnos, "calificaciones": calificaciones,
+             "matriculas": matriculas}
     os.makedirs(os.path.dirname(ruta), exist_ok=True)
     with open(ruta, "w", encoding="utf-8") as archivo:
         json.dump(datos, archivo, ensure_ascii=False, indent=2)

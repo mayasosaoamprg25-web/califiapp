@@ -185,5 +185,37 @@ class HU11CorregirCalificacion(unittest.TestCase):
         self.assertEqual(calificaciones["Luis Pérez"], [3.0, 5.0, 4.0])
 
 
+class HU12BuscarPorMatricula(unittest.TestCase):
+
+    def test_busca_sin_importar_mayusculas_ni_espacios(self):
+        matriculas = {"Ana López": "A123", "Luis Pérez": "B456"}
+        self.assertEqual(buscar_por_matricula(matriculas, " b456 "), "Luis Pérez")
+
+    def test_matricula_que_no_existe(self):
+        self.assertIsNone(buscar_por_matricula({"Ana López": "A123"}, "Z999"))
+        self.assertIsNone(buscar_por_matricula({"Ana López": "A123"}, "   "))
+
+    def test_registra_matricula_valida(self):
+        matriculas = {}
+        self.assertTrue(registrar_matricula(["Ana López"], matriculas, "Ana López", " A123 "))
+        self.assertEqual(matriculas, {"Ana López": "A123"})
+
+    def test_no_registra_matricula_vacia(self):
+        matriculas = {}
+        self.assertFalse(registrar_matricula(["Ana López"], matriculas, "Ana López", "  "))
+        self.assertEqual(matriculas, {})
+
+    def test_no_registra_matricula_repetida_de_otro_alumno(self):
+        matriculas = {"Ana López": "A123"}
+        alumnos = ["Ana López", "Luis Pérez"]
+        self.assertFalse(registrar_matricula(alumnos, matriculas, "Luis Pérez", "a123"))
+        self.assertNotIn("Luis Pérez", matriculas)
+
+    def test_no_registra_matricula_a_alumno_inexistente(self):
+        matriculas = {}
+        self.assertFalse(registrar_matricula(["Ana López"], matriculas, "Pedro", "P1"))
+        self.assertEqual(alumnos_sin_matricula(["Ana López"], matriculas), ["Ana López"])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

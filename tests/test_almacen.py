@@ -30,6 +30,16 @@ class HU07GuardarYCargar(unittest.TestCase):
         self.assertEqual(datos["alumnos"], ["Ana López", "Íñigo Muñoz"])
         self.assertEqual(datos["calificaciones"], {"Ana López": [8.0, 9.5, 10.0]})
 
+    def test_guardar_y_cargar_matriculas(self):
+        guardar_datos(RUTA_PRUEBA, ["Ana López"], {}, {"Ana López": "A123"})
+        datos = cargar_datos(RUTA_PRUEBA)
+        self.assertEqual(datos["matriculas"], {"Ana López": "A123"})
+
+    def test_archivo_anterior_sin_matriculas_sigue_cargando(self):
+        guardar_datos(RUTA_PRUEBA, ["Ana López"], {})
+        datos = cargar_datos(RUTA_PRUEBA)
+        self.assertEqual(datos.get("matriculas", {}), {})
+
     def test_cargar_si_el_archivo_no_existe(self):
         datos = cargar_datos(RUTA_PRUEBA)
         self.assertEqual(datos, {"alumnos": [], "calificaciones": {}})

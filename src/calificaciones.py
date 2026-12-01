@@ -148,3 +148,34 @@ def corregir_calificacion(calificaciones, nombre, texto_parcial, texto_calificac
     posicion = int(texto_parcial) - 1
     calificaciones[nombre][posicion] = calificacion
     return True
+
+
+# HU-12 Buscar a un alumno por matrícula
+# matriculas es un diccionario: nombre -> matrícula
+def buscar_por_matricula(matriculas, texto):
+    texto = texto.strip().lower()
+    if texto == "":
+        return None
+    for nombre in matriculas:
+        if matriculas[nombre].lower() == texto:
+            return nombre
+    return None
+
+
+def registrar_matricula(alumnos, matriculas, nombre, matricula):
+    matricula = matricula.strip()
+    if matricula == "" or nombre not in alumnos:
+        return False
+    dueno = buscar_por_matricula(matriculas, matricula)
+    if dueno is not None and dueno != nombre:
+        return False
+    matriculas[nombre] = matricula
+    return True
+
+
+def alumnos_sin_matricula(alumnos, matriculas):
+    sin_matricula = []
+    for nombre in alumnos:
+        if nombre not in matriculas:
+            sin_matricula.append(nombre)
+    return sin_matricula

@@ -16,6 +16,7 @@
 #    iniciar_datos() y guardar()      -> HU-07
 #    opcion_riesgo()     -> HU-08     opcion_exportar()  -> HU-09
 #    opcion_estadisticas() -> HU-10   opcion_corregir()  -> HU-11
+#    opcion_buscar_matricula() y opcion_asignar_matricula() -> HU-12
 #  El menú principal, main(), llama a cada una según la opción.
 # ==============================================================
 
@@ -24,7 +25,8 @@ from calificaciones import (LIMITE_ALUMNOS, registrar_alumno, nombre_repetido, v
                             promedio_grupal, lista_ordenada, linea_lista,
                             buscar_alumno, alumnos_sin_calificar,
                             alumnos_en_riesgo, ENCABEZADO_REPORTE, filas_reporte,
-                            estadisticas, corregir_calificacion)
+                            estadisticas, corregir_calificacion,
+                            buscar_por_matricula, registrar_matricula, alumnos_sin_matricula)
 from almacen import RUTA_DATOS, guardar_datos, cargar_datos, RUTA_REPORTE, exportar_csv
 from almacen import RUTA_EJEMPLO
 import sys
@@ -35,6 +37,7 @@ PARCIALES = 3
 
 alumnos = []          # HU-01: nombres de los alumnos del grupo
 calificaciones = {}   # HU-02: nombre -> [parcial 1, parcial 2, parcial 3]
+matriculas = {}       # HU-12: nombre -> matrícula
 
 # Modo ejemplo: python src/main.py --ejemplo (carga datos de práctica y NO guarda)
 MODO_EJEMPLO = "--ejemplo" in sys.argv
@@ -51,6 +54,7 @@ def opcion_registrar():
             print("  Ese alumno ya está registrado. Escribe otro nombre.")
         elif registrar_alumno(alumnos, nombre):
             print("  Registrado. Total:", len(alumnos), "de", LIMITE_ALUMNOS)
+            pedir_matricula(nombre.strip())
         else:
             print("  No se pudo registrar: el grupo ya tiene", LIMITE_ALUMNOS, "alumnos.")
             break
@@ -151,7 +155,13 @@ def opcion_consultar():
     if nombre is None:
         print("  No encontré a", texto.strip(), "en el grupo. Revisa la lista (opción 5).")
         return
+    mostrar_alumno(nombre)
+
+
+def mostrar_alumno(nombre):
     print("\nCONSULTA DE", nombre)
+    if nombre in matriculas:
+        print("  Matrícula:", matriculas[nombre])
     if nombre not in calificaciones:
         print("  Aún no tiene calificaciones (opción 2).")
         return
@@ -225,12 +235,55 @@ def opcion_corregir():
         print("  No se corrigió: el parcial va de 1 a 3 y la calificación de 0 a 10.")
 
 
+# HU-12 Buscar a un alumno por matrícula
+def pedir_matricula(nombre):
+    texto = input("  Matrícula de " + nombre + " (Enter para omitir): ")
+    if texto.strip() == "":
+        print("  Sin matrícula. Puedes asignarla después (opción 12).")
+    elif registrar_matricula(alumnos, matriculas, nombre, texto):
+        print("  Matrícula guardada:", texto.strip())
+    else:
+        print("  Esa matrícula ya la tiene otro alumno. Asígnala después (opción 12).")
+
+
+def opcion_buscar_matricula():
+    if len(matriculas) == 0:
+        print("\nAún no hay matrículas registradas (opciones 1 o 12).")
+        return
+    texto = input("\nMatrícula a buscar: ")
+    nombre = buscar_por_matricula(matriculas, texto)
+    if nombre is None:
+        print("  No encontré la matrícula", texto.strip(), "en el grupo.")
+        return
+    mostrar_alumno(nombre)
+
+
+def opcion_asignar_matricula():
+    if len(alumnos) == 0:
+        print("\nAún no hay alumnos registrados (opción 1).")
+        return
+    pendientes = alumnos_sin_matricula(alumnos, matriculas)
+    print("\nASIGNAR MATRÍCULA")
+    if len(pendientes) > 0:
+        print("Alumnos sin matrícula:", ", ".join(lista_ordenada(pendientes)))
+    texto = input("Nombre del alumno: ")
+    nombre = buscar_alumno(alumnos, texto)
+    if nombre is None:
+        print("  No encontré a", texto.strip(), "en el grupo. Revisa la lista (opción 5).")
+        return
+    matricula = input("  Matrícula de " + nombre + ": ")
+    if registrar_matricula(alumnos, matriculas, nombre, matricula):
+        print("  Matrícula guardada:", matricula.strip())
+    else:
+        print("  No se guardó: la matrícula está vacía o ya la tiene otro alumno.")
+
+
 # HU-07 Guardar y cargar los datos
 def guardar():
     if MODO_EJEMPLO:
         print("  (Modo ejemplo: no se guarda nada, tus datos reales están a salvo)")
         return
-    guardar_datos(RUTA_DATOS, alumnos, calificaciones)
+    guardar_datos(RUTA_DATOS, alumnos, calificaciones, matriculas)
     print("  (Datos guardados en data/califiapp.json)")
 
 
@@ -246,6 +299,7 @@ def iniciar_datos():
         return
     alumnos.extend(datos["alumnos"])
     calificaciones.update(datos["calificaciones"])
+    matriculas.update(datos.get("matriculas", {}))
     print("Se cargaron", len(alumnos), "alumnos de", nombre_archivo)
 
 
@@ -270,6 +324,8 @@ def main():
         print("  8. Exportar reporte a Excel      (HU-09)")
         print("  9. Estadísticas del grupo        (HU-10)")
         print("  10. Corregir una calificación    (HU-11)")
+        print("  11. Buscar alumno por matrícula  (HU-12)")
+        print("  12. Asignar matrícula a alumno   (HU-12)")
         print("  0. Salir")
         print("-" * 50)
 
@@ -298,10 +354,15 @@ def main():
         elif opcion == "10":
             opcion_corregir()
             guardar()
+        elif opcion == "11":
+            opcion_buscar_matricula()
+        elif opcion == "12":
+            opcion_asignar_matricula()
+            guardar()
         elif opcion == "0":
             print("Gracias por usar " + NOMBRE_APP + ". ¡Hasta pronto!")
         else:
-            print("\nOpción no válida. Escribe un número del 0 al 10.")
+            print("\nOpción no válida. Escribe un número del 0 al 12.")
 
         if opcion != "0":
             input("\nPresiona ENTER para volver al menú...")
