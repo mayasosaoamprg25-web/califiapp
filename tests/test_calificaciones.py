@@ -268,5 +268,123 @@ class HU13GrupoYEspecialidad(unittest.TestCase):
                          [("3BM", "Contabilidad", ["Carla Ruiz"])])
 
 
+class HU14AlumnosPorMateria(unittest.TestCase):
+
+    def test_inscribe_alumno_y_normaliza_la_materia(self):
+        materias = {}
+        self.assertTrue(inscribir_en_materia(["Ana López"], materias, "Ana López", " matemáticas "))
+        self.assertEqual(materias, {"Matemáticas": ["Ana López"]})
+
+    def test_no_inscribe_con_materia_vacia_o_alumno_inexistente(self):
+        materias = {}
+        self.assertFalse(inscribir_en_materia(["Ana López"], materias, "Ana López", "   "))
+        self.assertFalse(inscribir_en_materia(["Ana López"], materias, "Pedro", "Inglés"))
+        self.assertEqual(materias, {})
+
+    def test_no_inscribe_dos_veces_al_mismo_alumno(self):
+        materias = {}
+        alumnos = ["Ana López"]
+        self.assertTrue(inscribir_en_materia(alumnos, materias, "Ana López", "Inglés"))
+        self.assertFalse(inscribir_en_materia(alumnos, materias, "Ana López", "inglés"))
+        self.assertEqual(materias, {"Inglés": ["Ana López"]})
+
+    def test_mayusculas_distintas_son_la_misma_materia(self):
+        materias = {}
+        alumnos = ["Ana López", "Luis Pérez"]
+        inscribir_en_materia(alumnos, materias, "Ana López", "Inglés")
+        inscribir_en_materia(alumnos, materias, "Luis Pérez", "inglés")
+        self.assertEqual(materias, {"Inglés": ["Ana López", "Luis Pérez"]})
+
+    def test_un_alumno_puede_estar_en_varias_materias(self):
+        materias = {}
+        alumnos = ["Ana López"]
+        self.assertTrue(inscribir_en_materia(alumnos, materias, "Ana López", "Inglés"))
+        self.assertTrue(inscribir_en_materia(alumnos, materias, "Ana López", "Física"))
+        self.assertEqual(materias_de_alumno(materias, "Ana López"), ["Física", "Inglés"])
+
+    def test_alumnos_de_una_materia_en_orden_alfabetico(self):
+        materias = {"Inglés": ["Luis Pérez", "ana López"], "Física": ["Carla Ruiz"]}
+        self.assertEqual(alumnos_de_materia(materias, " inglés "), ["ana López", "Luis Pérez"])
+        self.assertEqual(alumnos_de_materia(materias, "Química"), [])
+
+    def test_materias_registradas_en_orden(self):
+        materias = {"Inglés": ["Ana López"], "Física": ["Luis Pérez"]}
+        self.assertEqual(materias_registradas(materias), ["Física", "Inglés"])
+
+
+class HU14CalificacionesPorGrupoYMateria(unittest.TestCase):
+
+    def setUp(self):
+        self.grupos = {"Ana López": "3AM", "Luis Pérez": "3AM", "Carla Ruiz": "3BM"}
+        self.materias = {"Inglés": ["Luis Pérez", "Ana López", "Carla Ruiz"],
+                         "Física": ["Carla Ruiz"]}
+
+    def test_grupos_registrados_sin_repetir(self):
+        self.assertEqual(grupos_registrados(self.grupos), ["3AM", "3BM"])
+
+    def test_alumnos_de_un_grupo_y_materia(self):
+        self.assertEqual(alumnos_de_grupo_materia(self.grupos, self.materias, "3am", "inglés"),
+                         ["Ana López", "Luis Pérez"])
+        self.assertEqual(alumnos_de_grupo_materia(self.grupos, self.materias, "3AM", "Física"), [])
+        self.assertEqual(alumnos_de_grupo_materia(self.grupos, self.materias, "3AM", "Química"), [])
+
+    def test_materias_que_tiene_un_grupo(self):
+        self.assertEqual(materias_del_grupo(self.grupos, self.materias, "3AM"), ["Inglés"])
+        self.assertEqual(materias_del_grupo(self.grupos, self.materias, "3BM"), ["Física", "Inglés"])
+
+    def test_calificaciones_de_la_materia_solo_de_esos_alumnos(self):
+        calificaciones = {"Inglés": {"Ana López": [8.0, 8.0, 8.0], "Carla Ruiz": [9.0, 9.0, 9.0]},
+                          "Física": {"Ana López": [5.0, 5.0, 5.0]}}
+        self.assertEqual(calificaciones_de(calificaciones, ["Ana López", "Luis Pérez"], "Inglés"),
+                         {"Ana López": [8.0, 8.0, 8.0]})
+        self.assertEqual(calificaciones_de(calificaciones, ["Ana López"], "Química"), {})
+
+    def test_el_mismo_alumno_tiene_calificaciones_distintas_por_materia(self):
+        calificaciones = {"Inglés": {"Ana López": [10.0, 10.0, 10.0]},
+                          "Física": {"Ana López": [5.0, 5.0, 5.0]}}
+        self.assertEqual(alumnos_en_riesgo(calificaciones_de(calificaciones, ["Ana López"], "Inglés")), [])
+        self.assertEqual(alumnos_en_riesgo(calificaciones_de(calificaciones, ["Ana López"], "Física")),
+                         [("Ana López", 5.0)])
+
+    def test_migra_calificaciones_del_formato_anterior(self):
+        materias = {"Inglés": ["Ana López"], "Física": ["Luis Pérez"], "Química": ["Luis Pérez"]}
+        viejas = {"Ana López": [8.0, 9.0, 10.0], "Luis Pérez": [5.0, 5.0, 5.0]}
+        nuevas = migrar_calificaciones(viejas, materias)
+        self.assertEqual(nuevas["Inglés"], {"Ana López": [8.0, 9.0, 10.0]})
+        self.assertEqual(nuevas["General"], {"Luis Pérez": [5.0, 5.0, 5.0]})
+        self.assertIn("Luis Pérez", materias["General"])
+
+    def test_el_formato_nuevo_no_se_migra(self):
+        nuevas = {"Inglés": {"Ana López": [8.0, 9.0, 10.0]}}
+        self.assertEqual(migrar_calificaciones(nuevas, {}), nuevas)
+        self.assertEqual(migrar_calificaciones({}, {}), {})
+
+
+class HU15Contrasena(unittest.TestCase):
+
+    def test_la_contrasena_correcta_entra(self):
+        clave = crear_clave("secreta1")
+        self.assertTrue(clave_correcta(clave, "secreta1"))
+
+    def test_la_contrasena_incorrecta_no_entra(self):
+        clave = crear_clave("secreta1")
+        self.assertFalse(clave_correcta(clave, "Secreta1"))
+        self.assertFalse(clave_correcta(clave, ""))
+
+    def test_no_se_guarda_el_texto_de_la_contrasena(self):
+        clave = crear_clave("secreta1")
+        self.assertNotIn("secreta1", str(clave))
+
+    def test_dos_claves_iguales_tienen_hash_distinto(self):
+        self.assertNotEqual(crear_clave("secreta1")["hash"], crear_clave("secreta1")["hash"])
+
+    def test_sin_clave_guardada_nadie_entra(self):
+        self.assertFalse(clave_correcta({}, "secreta1"))
+
+    def test_contrasena_de_minimo_4_caracteres(self):
+        self.assertFalse(clave_valida("abc"))
+        self.assertTrue(clave_valida("abcd"))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

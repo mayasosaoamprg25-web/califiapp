@@ -10,46 +10,70 @@
     "Íñigo Muñoz"
   ],
   "calificaciones": {
-    "Ana López": [
-      9.0,
-      8.5,
-      10.0
-    ],
-    "Beto Díaz": [
-      3.0,
-      5.0,
-      4.0
-    ],
-    "Carla Ruiz": [
-      9.0,
-      10.0,
-      9.5
-    ],
-    "Daniel Ortiz": [
-      6.0,
-      6.0,
-      6.5
-    ],
-    "Elena Martínez": [
-      7.0,
-      8.0,
-      7.5
-    ],
-    "Fernando Gómez": [
-      5.0,
-      6.0,
-      5.5
-    ],
-    "Gabriela Núñez": [
-      8.0,
-      9.0,
-      8.0
-    ],
-    "Íñigo Muñoz": [
-      6.0,
-      4.0,
-      5.0
-    ]
+    "Matemáticas": {
+      "Ana López": [
+        9.0,
+        8.5,
+        10.0
+      ],
+      "Beto Díaz": [
+        3.0,
+        5.0,
+        4.0
+      ],
+      "Carla Ruiz": [
+        9.0,
+        10.0,
+        9.5
+      ],
+      "Daniel Ortiz": [
+        6.0,
+        6.0,
+        6.5
+      ],
+      "Elena Martínez": [
+        7.0,
+        8.0,
+        7.5
+      ],
+      "Fernando Gómez": [
+        5.0,
+        6.0,
+        5.5
+      ],
+      "Gabriela Núñez": [
+        8.0,
+        9.0,
+        8.0
+      ],
+      "Íñigo Muñoz": [
+        6.0,
+        4.0,
+        5.0
+      ]
+    },
+    "Programación": {
+      "Ana López": [
+        10.0,
+        9.0,
+        9.5
+      ],
+      "Beto Díaz": [
+        5.0,
+        6.0,
+        4.0
+      ],
+      "Carla Ruiz": [
+        8.0,
+        8.0,
+        9.0
+      ],
+      "Daniel Ortiz": [
+        7.0,
+        6.5,
+        7.0
+      ]
+    }
   },
   "matriculas": {
     "Ana López": "EJ-001",
@@ -80,5 +104,23 @@
     "Fernando Gómez": "Contabilidad",
     "Gabriela Núñez": "Contabilidad",
     "Íñigo Muñoz": "Contabilidad"
+  },
+  "materias": {
+    "Matemáticas": [
+      "Ana López",
+      "Beto Díaz",
+      "Carla Ruiz",
+      "Daniel Ortiz",
+      "Elena Martínez",
+      "Fernando Gómez",
+      "Gabriela Núñez",
+      "Íñigo Muñoz"
+    ],
+    "Programación": [
+      "Ana López",
+      "Beto Díaz",
+      "Carla Ruiz",
+      "Daniel Ortiz"
+    ]
   }
 }

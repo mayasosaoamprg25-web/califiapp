@@ -1,16 +1,52 @@
 {
   "alumnos": [
     "Osvaldo",
-    "Ian"
+    "Ian",
+    "osvaldo Maya Sosa",
+    "jade"
   ],
-  "calificaciones": {},
-  "matriculas": {},
+  "calificaciones": {
+    "Matematicas": {
+      "jade": [
+        9.0,
+        8.0,
+        6.0
+      ]
+    },
+    "Español": {
+      "osvaldo Maya Sosa": [
+        10.0,
+        10.0,
+        10.0
+      ]
+    }
+  },
+  "matriculas": {
+    "osvaldo Maya Sosa": "121415",
+    "jade": "141516"
+  },
   "grupos": {
     "Osvaldo": "3AM",
-    "Ian": "3AM"
+    "Ian": "3AM",
+    "osvaldo Maya Sosa": "3DV",
+    "jade": "3AM"
   },
   "especialidades": {
     "Osvaldo": "Programacion",
-    "Ian": "Programacion"
+    "Ian": "Programacion",
+    "osvaldo Maya Sosa": "Logistica",
+    "jade": "Programacion"
+  },
+  "materias": {
+    "Español": [
+      "osvaldo Maya Sosa"
+    ],
+    "Matematicas": [
+      "jade"
+    ]
+  },
+  "clave": {
+    "sal": "24398ae9ce894725679fe106794286a8",
+    "hash": "113439116b41ce116c4adbafb0382a625b6feeb6507da58e2861794c83da948a"
   }
 }

@@ -1,3 +1,7 @@
+import hashlib
+import hmac
+import secrets
+
 LIMITE_ALUMNOS = 30   # máximo de alumnos POR GRUPO
 LIMITE_TOTAL = 999    # tope de toda la aplicación (varios grupos)
 MINIMA_APROBATORIA = 6
@@ -237,3 +241,135 @@ def alumnos_por_grupo(alumnos, grupos, especialidades, filtro=""):
     for clave in sorted(bloques):
         resultado.append((clave[0], clave[1], lista_ordenada(bloques[clave])))
     return resultado
+
+
+# HU-14 Registrar alumnos por materia
+# materias es un diccionario: materia -> lista de nombres de alumnos
+def normalizar_materia(texto):
+    texto = texto.strip()
+    if texto == "":
+        return ""
+    return texto[0].upper() + texto[1:]
+
+
+def buscar_materia(materias, texto):
+    texto = texto.strip().lower()
+    for registrada in materias:
+        if registrada.lower() == texto:
+            return registrada
+    return None
+
+
+def inscribir_en_materia(alumnos, materias, nombre, materia):
+    materia = normalizar_materia(materia)
+    if materia == "" or nombre not in alumnos:
+        return False
+    existente = buscar_materia(materias, materia)
+    if existente is not None:
+        materia = existente
+    if nombre in materias.get(materia, []):
+        return False
+    if materia not in materias:
+        materias[materia] = []
+    materias[materia].append(nombre)
+    return True
+
+
+def materias_registradas(materias):
+    return sorted(materias, key=str.lower)
+
+
+def alumnos_de_materia(materias, materia):
+    existente = buscar_materia(materias, materia)
+    if existente is None:
+        return []
+    return lista_ordenada(materias[existente])
+
+
+def materias_de_alumno(materias, nombre):
+    resultado = []
+    for materia in materias:
+        if nombre in materias[materia]:
+            resultado.append(materia)
+    return sorted(resultado, key=str.lower)
+
+
+# HU-14 (continuación): calificaciones por grupo y materia
+# calificaciones ahora es: materia -> {nombre -> [parcial 1, parcial 2, parcial 3]}
+def grupos_registrados(grupos):
+    return sorted(set(grupos.values()))
+
+
+def alumnos_de_grupo_materia(grupos, materias, grupo, materia):
+    grupo = normalizar_grupo(grupo)
+    existente = buscar_materia(materias, materia)
+    if existente is None:
+        return []
+    resultado = []
+    for nombre in materias[existente]:
+        if grupos.get(nombre) == grupo:
+            resultado.append(nombre)
+    return lista_ordenada(resultado)
+
+
+def materias_del_grupo(grupos, materias, grupo):
+    resultado = []
+    for materia in materias:
+        if len(alumnos_de_grupo_materia(grupos, materias, grupo, materia)) > 0:
+            resultado.append(materia)
+    return sorted(resultado, key=str.lower)
+
+
+def calificaciones_de(calificaciones, nombres, materia):
+    # Diccionario nombre -> parciales, solo de los alumnos indicados en esa materia
+    de_materia = calificaciones.get(materia, {})
+    resultado = {}
+    for nombre in nombres:
+        if nombre in de_materia:
+            resultado[nombre] = de_materia[nombre]
+    return resultado
+
+
+def migrar_calificaciones(calificaciones, materias):
+    # Los archivos anteriores guardaban nombre -> [parciales] sin materia.
+    # Se pasan a la materia única del alumno o, si no hay una sola, a "General".
+    nuevas = {}
+    for clave in calificaciones:
+        valor = calificaciones[clave]
+        if isinstance(valor, dict):
+            nuevas[clave] = valor
+            continue
+        inscritas = materias_de_alumno(materias, clave)
+        materia = inscritas[0] if len(inscritas) == 1 else "General"
+        if materia == "General":
+            if "General" not in materias:
+                materias["General"] = []
+            if clave not in materias["General"]:
+                materias["General"].append(clave)
+        if materia not in nuevas:
+            nuevas[materia] = {}
+        nuevas[materia][clave] = valor
+    return nuevas
+
+
+# HU-15 Contraseña para abrir CalifiApp (se guarda sal + hash, nunca el texto)
+LARGO_MINIMO_CLAVE = 4
+
+
+def clave_valida(texto):
+    return len(texto) >= LARGO_MINIMO_CLAVE
+
+
+def hash_clave(texto, sal):
+    return hashlib.pbkdf2_hmac("sha256", texto.encode("utf-8"), bytes.fromhex(sal), 100000).hex()
+
+
+def crear_clave(texto):
+    sal = secrets.token_hex(16)
+    return {"sal": sal, "hash": hash_clave(texto, sal)}
+
+
+def clave_correcta(clave, texto):
+    if "sal" not in clave or "hash" not in clave:
+        return False
+    return hmac.compare_digest(hash_clave(texto, clave["sal"]), clave["hash"])
